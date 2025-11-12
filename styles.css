@@ -1,0 +1,202 @@
+:root {
+    --color-primario: #34495e; /* Azul oscuro */
+    --color-secundario: #2ecc71; /* Verde brillante */
+    --color-fondo: #ecf0f1; /* Gris muy claro */
+    --color-texto: #333;
+    --color-claro: #ffffff;
+    --fuente-principal: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --espaciado-lg: 30px;
+    --espaciado-md: 20px;
+    --radio-borde: 5px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+/* -------------------------------------- */
+/* 1. Estructura y Layout Principal (Grid)*/
+/* -------------------------------------- */
+.cv-container {
+    max-width: 1000px;
+    margin: var(--espaciado-lg) auto;
+    background-color: var(--color-claro);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    
+    /* Disposición usando CSS Grid */
+    display: grid;
+    /* Definimos tres áreas: perfil (header), sidebar (aside), contenido (div) */
+    grid-template-columns: 1fr 2fr; /* Columna lateral (1) y principal (2) */
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 
+        "perfil perfil"
+        "sidebar contenido";
+}
+
+/* -------------------------------------- */
+/* 2. Estilos del Header y Perfil */
+/* -------------------------------------- */
+.perfil {
+    grid-area: perfil;
+    background-color: var(--color-primario);
+    color: var(--color-claro);
+    padding: var(--espaciado-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-lg);
+}
+
+.foto-perfil img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Forma circular */
+    border: 5px solid var(--color-secundario);
+    object-fit: cover;
+}
+
+.perfil h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+.perfil .profesion {
+    font-size: 1.2em;
+    font-weight: 300;
+    color: var(--color-secundario);
+}
+
+.perfil .descripcion {
+    margin-top: var(--espaciado-md);
+    font-size: 0.9em;
+}
+
+/* -------------------------------------- */
+/* 3. Estilos de Sidebar (ASIDE) */
+/* -------------------------------------- */
+.sidebar {
+    grid-area: sidebar;
+    background-color: #f4f7f6; /* Gris más oscuro para contraste */
+    padding: var(--espaciado-lg);
+    border-right: 1px solid #ddd;
+}
+
+.sidebar h2 {
+    color: var(--color-primario);
+    font-size: 1.2em;
+    border-bottom: 2px solid var(--color-secundario);
+    padding-bottom: 5px;
+    margin-bottom: var(--espaciado-md);
+    margin-top: var(--espaciado-md);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding-left: 0;
+    font-size: 0.9em;
+}
+
+.sidebar li {
+    margin-bottom: 8px;
+}
+
+/* -------------------------------------- */
+/* 4. Estilos del Contenido Principal */
+/* -------------------------------------- */
+.contenido-principal {
+    grid-area: contenido;
+    padding: var(--espaciado-lg);
+}
+
+.contenido-principal h2 {
+    color: var(--color-secundario);
+    font-size: 1.8em;
+    margin-bottom: var(--espaciado-md);
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 10px;
+}
+
+/* Estilos para secciones de experiencia y educación */
+.experiencia article,
+.educacion article {
+    margin-bottom: var(--espaciado-lg);
+}
+
+.experiencia h3 {
+    color: var(--color-primario);
+    font-size: 1.1em;
+    margin-bottom: 3px;
+}
+
+.empresa-periodo, .institucion-anio {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 5px;
+    display: block; /* Asegura que tome toda la línea */
+}
+
+/* -------------------------------------- */
+/* 5. Estilos del Footer (Social Media) */
+/* -------------------------------------- */
+.social-media {
+    grid-column: 1 / -1; /* Ocupa ambas columnas al final */
+    background-color: var(--color-primario);
+    color: var(--color-claro);
+    padding: 15px var(--espaciado-lg);
+    text-align: center;
+}
+
+.social-media h2 {
+    font-size: 1em;
+    margin-bottom: 5px;
+    color: var(--color-claro);
+}
+
+.social-media ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: var(--espaciado-md);
+}
+
+.social-media a {
+    color: var(--color-secundario);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.social-media a:hover {
+    text-decoration: underline;
+}
+
+/* -------------------------------------- */
+/* 6. Responsividad Básica */
+/* -------------------------------------- */
+@media (max-width: 768px) {
+    .cv-container {
+        /* En pantallas pequeñas, apila las columnas */
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "perfil"
+            "sidebar"
+            "contenido";
+    }
+
+    .perfil {
+        flex-direction: column; /* Apila foto y texto */
+        text-align: center;
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 2px solid var(--color-secundario);
+    }
+}
